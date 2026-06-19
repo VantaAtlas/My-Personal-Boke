@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boke | 个人博客</title>
+    <meta
+      name="description"
+      content="一个用于记录技术实践、项目过程、学习笔记和个人思考的个人博客。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回首页">Boke</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#featured">精选</a>
+        <a href="#articles">文章</a>
+        <a href="#about">关于</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero product-hero" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="assets/hero-writing-desk.png"
+          alt="安静的写作桌面，窗边有笔记本、电脑和茶杯"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Personal Boke</p>
+          <h1 id="hero-title">Boke</h1>
+          <p class="hero-copy">
+            用大图打开每一篇记录。技术、项目、写作和复盘，都在这里慢慢长出来。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#featured">查看精选</a>
+            <a class="secondary-action" href="#articles">进入文章</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="launch-strip" aria-label="博客概览">
+        <span><strong id="articleCount">0</strong> 篇文章</span>
+        <span><strong id="tagCount">0</strong> 个标签</span>
+        <span>MVP 阶段</span>
+      </section>
+
+      <section class="showcase" id="featured" aria-label="精选文章">
+        <div class="showcase-heading">
+          <p class="eyebrow">Featured</p>
+          <h2>每一篇文章，都是一个入口</h2>
+        </div>
+        <div class="feature-grid" id="featureGrid"></div>
+      </section>
+
+      <section class="article-toolbar" id="articles" aria-label="文章筛选">
+        <div>
+          <p class="eyebrow">Explore</p>
+          <h2>浏览文章</h2>
+        </div>
+        <div class="tag-list" id="tagFilters"></div>
+      </section>
+
+      <section class="article-tiles" aria-label="文章列表">
+        <div class="tile-grid" id="articleGrid"></div>
+      </section>
+
+      <section class="section reader-section" aria-label="文章阅读">
+        <article class="reader" id="reader">
+          <p class="eyebrow">Selected Article</p>
+          <h2 id="readerTitle">选择一篇文章</h2>
+          <p class="reader-meta" id="readerMeta">从上方文章列表中打开内容。</p>
+          <div class="reader-body" id="readerBody"></div>
+        </article>
+      </section>
+
+      <section class="about" id="about">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>先让内容长出来</h2>
+        </div>
+        <p>
+          这个博客先从 Markdown 内容库开始。它不是一次性做完的产品，而是一个能持续记录、逐步成型的个人空间。
+          等文章积累到一定数量后，再决定是否引入静态站点框架、搜索、归档、RSS 和部署流程。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Boke</span>
+      <span>Built for writing first.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
