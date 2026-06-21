@@ -52,6 +52,22 @@ const readerMeta = document.querySelector("#readerMeta");
 const readerBody = document.querySelector("#readerBody");
 const articleCount = document.querySelector("#articleCount");
 const tagCount = document.querySelector("#tagCount");
+const liveTime = document.querySelector("#liveTime");
+const liveDate = document.querySelector("#liveDate");
+const calendarTitle = document.querySelector("#calendarTitle");
+const calendarToday = document.querySelector("#calendarToday");
+const calendarGrid = document.querySelector("#calendarGrid");
+const musicInput = document.querySelector("#musicInput");
+const audioPlayer = document.querySelector("#audioPlayer");
+const trackTitle = document.querySelector("#trackTitle");
+const trackList = document.querySelector("#trackList");
+const playPause = document.querySelector("#playPause");
+const prevTrack = document.querySelector("#prevTrack");
+const nextTrack = document.querySelector("#nextTrack");
+const randomTrack = document.querySelector("#randomTrack");
+
+let tracks = [];
+let activeTrackIndex = -1;
 
 function getAllTags() {
   return ["全部", ...new Set(articles.flatMap((article) => article.tags))];
@@ -126,6 +142,173 @@ function selectArticle(article) {
   readerBody.innerHTML = article.body.map((paragraph) => `<p>${paragraph}</p>`).join("");
 }
 
+function updateClock() {
+  const now = new Date();
+  liveTime.textContent = new Intl.DateTimeFormat("zh-CN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(now);
+  liveDate.textContent = new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long"
+  }).format(now);
+}
+
+function renderCalendar() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPrevMonth = new Date(year, month, 0).getDate();
+  const mondayFirstOffset = (firstDay.getDay() + 6) % 7;
+  const totalCells = Math.ceil((mondayFirstOffset + daysInMonth) / 7) * 7;
+
+  calendarTitle.textContent = `${year} 年 ${month + 1} 月`;
+  calendarToday.textContent = `${month + 1} 月 ${today} 日`;
+  calendarGrid.innerHTML = "";
+
+  Array.from({ length: totalCells }).forEach((_, index) => {
+    const day = document.createElement("span");
+    day.className = "calendar-day";
+
+    if (index < mondayFirstOffset) {
+      day.textContent = String(daysInPrevMonth - mondayFirstOffset + index + 1);
+      day.classList.add("is-muted");
+    } else if (index >= mondayFirstOffset + daysInMonth) {
+      day.textContent = String(index - mondayFirstOffset - daysInMonth + 1);
+      day.classList.add("is-muted");
+    } else {
+      const dayNumber = index - mondayFirstOffset + 1;
+      day.textContent = String(dayNumber);
+
+      if (dayNumber === today) {
+        day.classList.add("is-today");
+        day.setAttribute("aria-current", "date");
+      }
+    }
+
+    calendarGrid.appendChild(day);
+  });
+}
+
+function cleanupTrackUrls() {
+  tracks.forEach((track) => URL.revokeObjectURL(track.url));
+}
+
+function renderTrackList() {
+  trackList.innerHTML = "";
+
+  if (tracks.length === 0) {
+    trackList.textContent = "选择 mp3、wav、m4a 等音频文件后显示歌单。";
+    return;
+  }
+
+  tracks.forEach((track, index) => {
+    const item = document.createElement("div");
+    item.className = `track-item${index === activeTrackIndex ? " is-active" : ""}`;
+    item.textContent = track.name;
+    item.title = track.name;
+    trackList.appendChild(item);
+  });
+}
+
+function setActiveTrack(index, shouldPlay = false) {
+  if (tracks.length === 0) {
+    return;
+  }
+
+  activeTrackIndex = (index + tracks.length) % tracks.length;
+  audioPlayer.src = tracks[activeTrackIndex].url;
+  trackTitle.textContent = tracks[activeTrackIndex].name;
+  renderTrackList();
+
+  if (shouldPlay) {
+    playCurrentTrack();
+  }
+}
+
+function playCurrentTrack() {
+  audioPlayer.play().catch(() => {
+    trackTitle.textContent = "浏览器需要你手动点击播放";
+  });
+}
+
+function playRandomTrack() {
+  if (tracks.length === 0) {
+    trackTitle.textContent = "请先选择音乐文件";
+    return;
+  }
+
+  if (tracks.length === 1) {
+    setActiveTrack(0, true);
+    return;
+  }
+
+  let nextIndex = activeTrackIndex;
+  while (nextIndex === activeTrackIndex) {
+    nextIndex = Math.floor(Math.random() * tracks.length);
+  }
+
+  setActiveTrack(nextIndex, true);
+}
+
+function bindMusicPlayer() {
+  musicInput.addEventListener("change", (event) => {
+    cleanupTrackUrls();
+    tracks = Array.from(event.target.files)
+      .filter((file) => file.type.startsWith("audio/"))
+      .map((file) => ({
+        name: file.name.replace(/\.[^/.]+$/, ""),
+        url: URL.createObjectURL(file)
+      }));
+
+    if (tracks.length === 0) {
+      activeTrackIndex = -1;
+      audioPlayer.removeAttribute("src");
+      trackTitle.textContent = "还没有选择音乐";
+      renderTrackList();
+      return;
+    }
+
+    setActiveTrack(Math.floor(Math.random() * tracks.length), false);
+  });
+
+  playPause.addEventListener("click", () => {
+    if (tracks.length === 0) {
+      trackTitle.textContent = "请先选择音乐文件";
+      return;
+    }
+
+    if (audioPlayer.paused) {
+      playCurrentTrack();
+    } else {
+      audioPlayer.pause();
+    }
+  });
+
+  prevTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex - 1, true));
+  nextTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex + 1, true));
+  randomTrack.addEventListener("click", playRandomTrack);
+  audioPlayer.addEventListener("ended", playRandomTrack);
+  audioPlayer.addEventListener("play", () => {
+    playPause.textContent = "暂停";
+  });
+  audioPlayer.addEventListener("pause", () => {
+    playPause.textContent = "播放";
+  });
+}
+
 renderStats();
 renderTags();
 renderArticles();
+updateClock();
+renderCalendar();
+renderTrackList();
+bindMusicPlayer();
+setInterval(updateClock, 1000);

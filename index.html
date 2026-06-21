@@ -18,6 +18,7 @@
           <span>Boke</span>
         </a>
         <nav class="site-nav" aria-label="主导航">
+          <a href="#widgets">小组件</a>
           <a href="#posts">文章</a>
           <a href="#now">近况</a>
           <a href="#about">关于</a>
@@ -48,6 +49,53 @@
               <h2>当前阶段</h2>
               <p>MVP 写作期。目标是先稳定产出内容，再考虑搜索、归档和自动化。</p>
             </div>
+          </section>
+
+          <section class="widget-stack" id="widgets" aria-label="博客小组件">
+            <article class="time-card">
+              <p class="eyebrow">Local Time</p>
+              <strong id="liveTime">00:00:00</strong>
+              <span id="liveDate">正在读取日期</span>
+            </article>
+
+            <article class="calendar-card">
+              <div class="calendar-head">
+                <div>
+                  <p class="eyebrow">Calendar</p>
+                  <h2 id="calendarTitle">本月</h2>
+                </div>
+                <span id="calendarToday">今天</span>
+              </div>
+              <div class="calendar-week" aria-hidden="true">
+                <span>一</span>
+                <span>二</span>
+                <span>三</span>
+                <span>四</span>
+                <span>五</span>
+                <span>六</span>
+                <span>日</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid" aria-label="本月日历"></div>
+            </article>
+
+            <article class="music-card">
+              <p class="eyebrow">Random Music</p>
+              <h2>随机音乐</h2>
+              <p class="music-hint">选择本机音乐文件后，可以随机播放你的歌单。</p>
+              <label class="music-upload">
+                <input id="musicInput" type="file" accept="audio/*" multiple />
+                <span>选择音乐</span>
+              </label>
+              <div class="track-title" id="trackTitle">还没有选择音乐</div>
+              <audio id="audioPlayer" preload="metadata"></audio>
+              <div class="music-controls" aria-label="音乐播放控制">
+                <button type="button" id="prevTrack" aria-label="上一首">‹</button>
+                <button type="button" id="playPause">播放</button>
+                <button type="button" id="randomTrack" aria-label="随机播放">随机</button>
+                <button type="button" id="nextTrack" aria-label="下一首">›</button>
+              </div>
+              <div class="track-list" id="trackList" aria-label="已选择音乐列表"></div>
+            </article>
           </section>
         </aside>
 

@@ -156,6 +156,9 @@ button {
 
 .intro-card,
 .mini-card,
+.time-card,
+.calendar-card,
+.music-card,
 .hero-card,
 .reader-card,
 .about-card {
@@ -251,6 +254,192 @@ p {
   border-radius: 999px;
   background: var(--warm);
   box-shadow: 0 0 0 6px rgba(214, 154, 68, 0.16);
+}
+
+.widget-stack {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 96px;
+}
+
+.time-card,
+.calendar-card,
+.music-card {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.time-card {
+  display: grid;
+  gap: 4px;
+}
+
+.time-card strong {
+  color: var(--accent-strong);
+  font-size: 38px;
+  line-height: 1;
+}
+
+.time-card span,
+.calendar-head span,
+.music-hint,
+.track-title,
+.track-list {
+  color: var(--muted);
+}
+
+.calendar-card {
+  display: grid;
+  gap: 14px;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-head h2,
+.music-card h2 {
+  font-size: 20px;
+}
+
+.calendar-head span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(214, 154, 68, 0.14);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.calendar-week,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar-week span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.calendar-day {
+  display: grid;
+  min-height: 34px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.46);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calendar-day.is-muted {
+  color: rgba(118, 111, 102, 0.45);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.calendar-day.is-today {
+  color: #ffffff;
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.music-card {
+  display: grid;
+  gap: 12px;
+}
+
+.music-hint {
+  font-size: 14px;
+}
+
+.music-upload {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  min-height: 36px;
+  align-items: center;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--accent-strong);
+  cursor: pointer;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.music-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.music-upload span {
+  padding: 7px 14px;
+}
+
+.track-title {
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.music-controls {
+  display: grid;
+  grid-template-columns: 36px minmax(72px, 1fr) minmax(58px, 0.8fr) 36px;
+  gap: 8px;
+}
+
+.music-controls button {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--accent-strong);
+  background: rgba(255, 255, 255, 0.56);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.music-controls button:hover,
+.music-controls button:focus-visible {
+  border-color: rgba(63, 111, 59, 0.34);
+  background: rgba(111, 143, 87, 0.12);
+}
+
+.track-list {
+  display: grid;
+  gap: 6px;
+  max-height: 118px;
+  overflow: auto;
+  padding-right: 2px;
+  font-size: 13px;
+}
+
+.track-item {
+  overflow: hidden;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.42);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-item.is-active {
+  color: var(--accent-strong);
+  background: rgba(111, 143, 87, 0.14);
+  font-weight: 800;
 }
 
 .content-panel {
@@ -471,6 +660,9 @@ p {
 
   .intro-card,
   .mini-card,
+  .time-card,
+  .calendar-card,
+  .music-card,
   .hero-card,
   .reader-card,
   .about-card {
