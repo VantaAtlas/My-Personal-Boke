@@ -6,92 +6,109 @@
     <title>Boke | 个人博客</title>
     <meta
       name="description"
-      content="一个用于记录技术实践、项目过程、学习笔记和个人思考的个人博客。"
+      content="一个记录技术实践、项目过程、学习笔记和个人思考的个人博客。"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="返回首页">Boke</a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#featured">精选</a>
-        <a href="#articles">文章</a>
-        <a href="#about">关于</a>
-      </nav>
-    </header>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="返回首页">
+          <span class="brand-mark">B</span>
+          <span>Boke</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#posts">文章</a>
+          <a href="#now">近况</a>
+          <a href="#about">关于</a>
+        </nav>
+      </header>
 
-    <main id="top">
-      <section class="hero product-hero" aria-labelledby="hero-title">
-        <img
-          class="hero-image"
-          src="assets/hero-writing-desk.png"
-          alt="安静的写作桌面，窗边有笔记本、电脑和茶杯"
-        />
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow">Personal Boke</p>
-          <h1 id="hero-title">Boke</h1>
-          <p class="hero-copy">
-            用大图打开每一篇记录。技术、项目、写作和复盘，都在这里慢慢长出来。
-          </p>
-          <div class="hero-actions">
-            <a class="primary-action" href="#featured">查看精选</a>
-            <a class="secondary-action" href="#articles">进入文章</a>
+      <main id="top" class="layout">
+        <aside class="profile-panel" aria-label="博客简介">
+          <div class="avatar-card">
+            <img src="assets/hero-writing-desk.png" alt="安静的写作桌面" />
           </div>
-        </div>
-      </section>
 
-      <section class="launch-strip" aria-label="博客概览">
-        <span><strong id="articleCount">0</strong> 篇文章</span>
-        <span><strong id="tagCount">0</strong> 个标签</span>
-        <span>MVP 阶段</span>
-      </section>
+          <section class="intro-card">
+            <p class="eyebrow">Personal Blog</p>
+            <h1>Hi, 我是 Boke。</h1>
+            <p>
+              这里用来保存技术实践、项目推进、学习笔记和阶段复盘。先认真写，再慢慢把它打磨成一个长期可用的个人空间。
+            </p>
+            <div class="intro-actions" aria-label="快捷入口">
+              <a href="#posts">看文章</a>
+              <a href="#about">了解本站</a>
+            </div>
+          </section>
 
-      <section class="showcase" id="featured" aria-label="精选文章">
-        <div class="showcase-heading">
-          <p class="eyebrow">Featured</p>
-          <h2>每一篇文章，都是一个入口</h2>
-        </div>
-        <div class="feature-grid" id="featureGrid"></div>
-      </section>
+          <section class="mini-card" id="now">
+            <span class="dot"></span>
+            <div>
+              <h2>当前阶段</h2>
+              <p>MVP 写作期。目标是先稳定产出内容，再考虑搜索、归档和自动化。</p>
+            </div>
+          </section>
+        </aside>
 
-      <section class="article-toolbar" id="articles" aria-label="文章筛选">
-        <div>
-          <p class="eyebrow">Explore</p>
-          <h2>浏览文章</h2>
-        </div>
-        <div class="tag-list" id="tagFilters"></div>
-      </section>
+        <section class="content-panel">
+          <section class="hero-card" aria-labelledby="hero-title">
+            <div>
+              <p class="eyebrow">Boke Notes</p>
+              <h2 id="hero-title">把想法写下来，让它们有地方继续生长。</h2>
+            </div>
+            <p>
+              这个页面参考了轻量个人博客的卡片式布局：不做复杂框架，重点放在清晰、温和、适合持续阅读和更新。
+            </p>
+          </section>
 
-      <section class="article-tiles" aria-label="文章列表">
-        <div class="tile-grid" id="articleGrid"></div>
-      </section>
+          <section class="stats-grid" aria-label="博客概览">
+            <div>
+              <strong id="articleCount">0</strong>
+              <span>篇文章</span>
+            </div>
+            <div>
+              <strong id="tagCount">0</strong>
+              <span>个标签</span>
+            </div>
+            <div>
+              <strong>Static</strong>
+              <span>GitHub Pages</span>
+            </div>
+          </section>
 
-      <section class="section reader-section" aria-label="文章阅读">
-        <article class="reader" id="reader">
-          <p class="eyebrow">Selected Article</p>
-          <h2 id="readerTitle">选择一篇文章</h2>
-          <p class="reader-meta" id="readerMeta">从上方文章列表中打开内容。</p>
-          <div class="reader-body" id="readerBody"></div>
-        </article>
-      </section>
+          <section class="section-heading" id="posts">
+            <div>
+              <p class="eyebrow">Posts</p>
+              <h2>最近文章</h2>
+            </div>
+            <div class="tag-list" id="tagFilters"></div>
+          </section>
 
-      <section class="about" id="about">
-        <div>
-          <p class="eyebrow">About</p>
-          <h2>先让内容长出来</h2>
-        </div>
-        <p>
-          这个博客先从 Markdown 内容库开始。它不是一次性做完的产品，而是一个能持续记录、逐步成型的个人空间。
-          等文章积累到一定数量后，再决定是否引入静态站点框架、搜索、归档、RSS 和部署流程。
-        </p>
-      </section>
-    </main>
+          <section class="post-list" id="articleGrid" aria-label="文章列表"></section>
 
-    <footer class="site-footer">
-      <span>Boke</span>
-      <span>Built for writing first.</span>
-    </footer>
+          <article class="reader-card" id="reader" aria-label="文章阅读">
+            <p class="eyebrow">Selected</p>
+            <h2 id="readerTitle">选择一篇文章</h2>
+            <p class="reader-meta" id="readerMeta">从上方文章列表打开内容。</p>
+            <div class="reader-body" id="readerBody"></div>
+          </article>
+
+          <section class="about-card" id="about">
+            <p class="eyebrow">About</p>
+            <h2>关于这个 Boke</h2>
+            <p>
+              它不是一次性完成的作品，而是一个会随着内容逐步成型的个人博客。现在保留最简单可靠的静态结构，方便写作、发布和迁移。
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Boke</span>
+        <span>Built for writing first.</span>
+      </footer>
+    </div>
 
     <script src="app.js"></script>
   </body>
