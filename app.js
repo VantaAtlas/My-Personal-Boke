@@ -52,11 +52,15 @@ const readerMeta = document.querySelector("#readerMeta");
 const readerBody = document.querySelector("#readerBody");
 const articleCount = document.querySelector("#articleCount");
 const tagCount = document.querySelector("#tagCount");
-const liveTime = document.querySelector("#liveTime");
+const clockHour = document.querySelector("#clockHour");
+const clockMinute = document.querySelector("#clockMinute");
+const clockSecond = document.querySelector("#clockSecond");
 const liveDate = document.querySelector("#liveDate");
 const calendarTitle = document.querySelector("#calendarTitle");
 const calendarToday = document.querySelector("#calendarToday");
 const calendarGrid = document.querySelector("#calendarGrid");
+const lunarToday = document.querySelector("#lunarToday");
+const holidayToday = document.querySelector("#holidayToday");
 const musicInput = document.querySelector("#musicInput");
 const audioPlayer = document.querySelector("#audioPlayer");
 const trackTitle = document.querySelector("#trackTitle");
@@ -65,9 +69,68 @@ const playPause = document.querySelector("#playPause");
 const prevTrack = document.querySelector("#prevTrack");
 const nextTrack = document.querySelector("#nextTrack");
 const randomTrack = document.querySelector("#randomTrack");
+const musicProgress = document.querySelector("#musicProgress");
+const currentTime = document.querySelector("#currentTime");
+const durationTime = document.querySelector("#durationTime");
 
 let tracks = [];
 let activeTrackIndex = -1;
+
+const solarFestivals = {
+  "1-1": "元旦",
+  "2-14": "情人节",
+  "3-8": "妇女节",
+  "5-1": "劳动节",
+  "6-1": "儿童节",
+  "10-1": "国庆节",
+  "12-25": "圣诞节"
+};
+
+const lunarFestivals = {
+  "正月-1": "春节",
+  "正月-15": "元宵节",
+  "二月-2": "龙抬头",
+  "五月-5": "端午节",
+  "七月-7": "七夕",
+  "八月-15": "中秋节",
+  "九月-9": "重阳节",
+  "腊月-8": "腊八节",
+  "腊月-23": "小年"
+};
+
+const lunarDayNames = [
+  "",
+  "初一",
+  "初二",
+  "初三",
+  "初四",
+  "初五",
+  "初六",
+  "初七",
+  "初八",
+  "初九",
+  "初十",
+  "十一",
+  "十二",
+  "十三",
+  "十四",
+  "十五",
+  "十六",
+  "十七",
+  "十八",
+  "十九",
+  "二十",
+  "廿一",
+  "廿二",
+  "廿三",
+  "廿四",
+  "廿五",
+  "廿六",
+  "廿七",
+  "廿八",
+  "廿九",
+  "三十"
+];
 
 function getAllTags() {
   return ["全部", ...new Set(articles.flatMap((article) => article.tags))];
@@ -144,13 +207,24 @@ function selectArticle(article) {
 
 function updateClock() {
   const now = new Date();
-  liveTime.textContent = new Intl.DateTimeFormat("zh-CN", {
+  const parts = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
     hour12: false
-  }).format(now);
+  })
+    .formatToParts(now)
+    .reduce((result, part) => {
+      result[part.type] = part.value;
+      return result;
+    }, {});
+
+  clockHour.textContent = parts.hour;
+  clockMinute.textContent = parts.minute;
+  clockSecond.textContent = parts.second;
   liveDate.textContent = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -158,34 +232,107 @@ function updateClock() {
   }).format(now);
 }
 
+function getBeijingDateParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  })
+    .formatToParts(date)
+    .reduce((result, part) => {
+      result[part.type] = Number(part.value);
+      return result;
+    }, {});
+
+  return {
+    year: parts.year,
+    month: parts.month,
+    day: parts.day
+  };
+}
+
+function getLunarInfo(date) {
+  const formatted = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  }).format(date);
+  const yearMarkerIndex = formatted.lastIndexOf("\u5e74");
+  const monthAndDay = yearMarkerIndex >= 0 ? formatted.slice(yearMarkerIndex + 1) : formatted;
+  const match = monthAndDay.match(/^(.+?)(\d+)日?$/);
+  const monthName = match ? match[1] : "";
+  const day = match ? Number(match[2]) : 0;
+
+  return {
+    monthName,
+    day,
+    dayName: lunarDayNames[day] || `${day}日`,
+    label: monthName && day ? `农历${monthName}${lunarDayNames[day] || `${day}日`}` : "农历读取中"
+  };
+}
+
+function createBeijingDate(year, monthIndex, day) {
+  return new Date(Date.UTC(year, monthIndex, day, 4));
+}
+
+function getHolidayInfo(date, lunarInfo) {
+  const { month, day } = getBeijingDateParts(date);
+  const names = [];
+  const solarName = solarFestivals[`${month}-${day}`];
+  const lunarName = lunarFestivals[`${lunarInfo.monthName}-${lunarInfo.day}`];
+
+  if (solarName) {
+    names.push(solarName);
+  }
+
+  if (lunarName) {
+    names.push(lunarName);
+  }
+
+  return names;
+}
+
 function renderCalendar() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const today = now.getDate();
-  const firstDay = new Date(year, month, 1);
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const daysInPrevMonth = new Date(year, month, 0).getDate();
-  const mondayFirstOffset = (firstDay.getDay() + 6) % 7;
+  const beijingToday = getBeijingDateParts();
+  const year = beijingToday.year;
+  const month = beijingToday.month - 1;
+  const today = beijingToday.day;
+  const todayDate = createBeijingDate(year, month, today);
+  const firstDay = createBeijingDate(year, month, 1);
+  const daysInMonth = createBeijingDate(year, month + 1, 0).getUTCDate();
+  const daysInPrevMonth = createBeijingDate(year, month, 0).getUTCDate();
+  const mondayFirstOffset = (firstDay.getUTCDay() + 6) % 7;
   const totalCells = Math.ceil((mondayFirstOffset + daysInMonth) / 7) * 7;
+  const todayLunar = getLunarInfo(todayDate);
+  const todayHolidays = getHolidayInfo(todayDate, todayLunar);
 
   calendarTitle.textContent = `${year} 年 ${month + 1} 月`;
   calendarToday.textContent = `${month + 1} 月 ${today} 日`;
+  lunarToday.textContent = todayLunar.label;
+  holidayToday.textContent = todayHolidays.length > 0 ? todayHolidays.join(" / ") : "今日无节日";
   calendarGrid.innerHTML = "";
 
   Array.from({ length: totalCells }).forEach((_, index) => {
     const day = document.createElement("span");
     day.className = "calendar-day";
+    const dayNumberNode = document.createElement("strong");
+    const lunarNode = document.createElement("small");
+    let cellDate;
+    let dayNumber;
 
     if (index < mondayFirstOffset) {
-      day.textContent = String(daysInPrevMonth - mondayFirstOffset + index + 1);
+      dayNumber = daysInPrevMonth - mondayFirstOffset + index + 1;
+      cellDate = createBeijingDate(year, month - 1, dayNumber);
       day.classList.add("is-muted");
     } else if (index >= mondayFirstOffset + daysInMonth) {
-      day.textContent = String(index - mondayFirstOffset - daysInMonth + 1);
+      dayNumber = index - mondayFirstOffset - daysInMonth + 1;
+      cellDate = createBeijingDate(year, month + 1, dayNumber);
       day.classList.add("is-muted");
     } else {
-      const dayNumber = index - mondayFirstOffset + 1;
-      day.textContent = String(dayNumber);
+      dayNumber = index - mondayFirstOffset + 1;
+      cellDate = createBeijingDate(year, month, dayNumber);
 
       if (dayNumber === today) {
         day.classList.add("is-today");
@@ -193,12 +340,48 @@ function renderCalendar() {
       }
     }
 
+    const lunarInfo = getLunarInfo(cellDate);
+    const holidays = getHolidayInfo(cellDate, lunarInfo);
+    dayNumberNode.textContent = String(dayNumber);
+    lunarNode.textContent = holidays[0] || lunarInfo.dayName;
+
+    if (holidays.length > 0) {
+      day.classList.add("is-festival");
+      day.title = `${holidays.join(" / ")}，${lunarInfo.label}`;
+    } else {
+      day.title = lunarInfo.label;
+    }
+
+    day.append(dayNumberNode, lunarNode);
     calendarGrid.appendChild(day);
   });
 }
 
 function cleanupTrackUrls() {
   tracks.forEach((track) => URL.revokeObjectURL(track.url));
+}
+
+function formatDuration(seconds) {
+  if (!Number.isFinite(seconds)) {
+    return "0:00";
+  }
+
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${minutes}:${remainingSeconds}`;
+}
+
+function updateMusicProgress() {
+  currentTime.textContent = formatDuration(audioPlayer.currentTime);
+  durationTime.textContent = formatDuration(audioPlayer.duration);
+
+  if (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+    musicProgress.value = String((audioPlayer.currentTime / audioPlayer.duration) * 100);
+  } else {
+    musicProgress.value = "0";
+  }
 }
 
 function renderTrackList() {
@@ -210,10 +393,12 @@ function renderTrackList() {
   }
 
   tracks.forEach((track, index) => {
-    const item = document.createElement("div");
+    const item = document.createElement("button");
+    item.type = "button";
     item.className = `track-item${index === activeTrackIndex ? " is-active" : ""}`;
     item.textContent = track.name;
     item.title = track.name;
+    item.addEventListener("click", () => setActiveTrack(index, true));
     trackList.appendChild(item);
   });
 }
@@ -226,6 +411,9 @@ function setActiveTrack(index, shouldPlay = false) {
   activeTrackIndex = (index + tracks.length) % tracks.length;
   audioPlayer.src = tracks[activeTrackIndex].url;
   trackTitle.textContent = tracks[activeTrackIndex].name;
+  musicProgress.value = "0";
+  currentTime.textContent = "0:00";
+  durationTime.textContent = "0:00";
   renderTrackList();
 
   if (shouldPlay) {
@@ -302,6 +490,15 @@ function bindMusicPlayer() {
   audioPlayer.addEventListener("pause", () => {
     playPause.textContent = "播放";
   });
+  audioPlayer.addEventListener("loadedmetadata", updateMusicProgress);
+  audioPlayer.addEventListener("timeupdate", updateMusicProgress);
+  musicProgress.addEventListener("input", () => {
+    if (!Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) {
+      return;
+    }
+
+    audioPlayer.currentTime = (Number(musicProgress.value) / 100) * audioPlayer.duration;
+  });
 }
 
 renderStats();
@@ -312,3 +509,4 @@ renderCalendar();
 renderTrackList();
 bindMusicPlayer();
 setInterval(updateClock, 1000);
+setInterval(renderCalendar, 60 * 60 * 1000);

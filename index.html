@@ -53,18 +53,29 @@
 
           <section class="widget-stack" id="widgets" aria-label="博客小组件">
             <article class="time-card">
-              <p class="eyebrow">Local Time</p>
-              <strong id="liveTime">00:00:00</strong>
+              <p class="eyebrow">Beijing Time</p>
+              <div class="clock-face" id="clockFace" aria-label="北京时间">
+                <span id="clockHour">00</span>
+                <i>:</i>
+                <span id="clockMinute">00</span>
+                <i>:</i>
+                <span id="clockSecond">00</span>
+              </div>
               <span id="liveDate">正在读取日期</span>
+              <small>北京时间实时刷新</small>
             </article>
 
             <article class="calendar-card">
               <div class="calendar-head">
                 <div>
-                  <p class="eyebrow">Calendar</p>
+                  <p class="eyebrow">Lunar Calendar</p>
                   <h2 id="calendarTitle">本月</h2>
                 </div>
                 <span id="calendarToday">今天</span>
+              </div>
+              <div class="today-detail">
+                <strong id="lunarToday">农历读取中</strong>
+                <span id="holidayToday">今日无节日</span>
               </div>
               <div class="calendar-week" aria-hidden="true">
                 <span>一</span>
@@ -88,6 +99,13 @@
               </label>
               <div class="track-title" id="trackTitle">还没有选择音乐</div>
               <audio id="audioPlayer" preload="metadata"></audio>
+              <div class="music-progress">
+                <input id="musicProgress" type="range" min="0" max="100" value="0" aria-label="播放进度" />
+                <div>
+                  <span id="currentTime">0:00</span>
+                  <span id="durationTime">0:00</span>
+                </div>
+              </div>
               <div class="music-controls" aria-label="音乐播放控制">
                 <button type="button" id="prevTrack" aria-label="上一首">‹</button>
                 <button type="button" id="playPause">播放</button>
