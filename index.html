@@ -90,14 +90,10 @@
             </article>
 
             <article class="music-card">
-              <p class="eyebrow">Random Music</p>
-              <h2>随机音乐</h2>
-              <p class="music-hint">选择本机音乐文件后，可以随机播放你的歌单。</p>
-              <label class="music-upload">
-                <input id="musicInput" type="file" accept="audio/*" multiple />
-                <span>选择音乐</span>
-              </label>
-              <div class="track-title" id="trackTitle">还没有选择音乐</div>
+              <p class="eyebrow">BGM Player</p>
+              <h2>背景音乐</h2>
+              <p class="music-hint">自动读取站点 Music 目录里的歌单，后续加歌只需要补到播放器配置里。</p>
+              <div class="track-title" id="trackTitle">正在加载 BGM</div>
               <audio id="audioPlayer" preload="metadata"></audio>
               <div class="music-progress">
                 <input id="musicProgress" type="range" min="0" max="100" value="0" aria-label="播放进度" />
@@ -177,5 +173,6 @@
     </div>
 
     <script src="app.js"></script>
+    <script src="music-player.js"></script>
   </body>
 </html>

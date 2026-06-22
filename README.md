@@ -57,9 +57,24 @@ assets/hero-writing-desk.png
 assets/cover-boke-start.png
 assets/cover-project-planning.png
 assets/cover-writing-drafts.png
+Music/
+music-player.js
 ```
 
 当前页面风格调整为大图入口式博客：首页使用大幅视觉区和文章图片模块，每张图片可以进入对应博客内容，整体偏简洁、留白、产品展示感。
+
+## BGM 音乐
+
+音乐文件放在 `Music/` 目录。
+
+由于 GitHub Pages 是纯静态托管，网页不能自动扫描目录。新增音乐后，需要在 `music-player.js` 的 `bgmTracks` 数组里补一条：
+
+```js
+{
+  title: "显示在播放器里的歌名",
+  src: "Music/文件名.m4a"
+}
+```
 
 可以直接双击 `index.html` 预览。
 

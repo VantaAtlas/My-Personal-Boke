@@ -730,6 +730,18 @@ p {
   .profile-panel {
     position: static;
   }
+
+  .widget-stack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .calendar-card {
+    grid-column: span 2;
+  }
+
+  .music-card {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 680px) {
@@ -739,15 +751,27 @@ p {
 
   .site-header {
     top: 8px;
+    display: grid;
+    gap: 8px;
     margin-top: 8px;
+    padding: 10px 12px;
   }
 
   .site-nav {
     gap: 2px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .site-nav a {
     padding-inline: 9px;
+    white-space: nowrap;
   }
 
   h1 {
@@ -768,6 +792,62 @@ p {
   .reader-card,
   .about-card {
     padding: 20px;
+  }
+
+  .avatar-card {
+    display: none;
+  }
+
+  .layout,
+  .content-panel,
+  .profile-panel,
+  .widget-stack {
+    gap: 12px;
+  }
+
+  .widget-stack,
+  .calendar-card,
+  .music-card {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .clock-face {
+    gap: 4px;
+    font-size: 27px;
+  }
+
+  .clock-face span {
+    min-height: 46px;
+    border-radius: 14px;
+  }
+
+  .calendar-card {
+    gap: 11px;
+  }
+
+  .calendar-week,
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    min-height: 39px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .calendar-day small {
+    font-size: 9px;
+  }
+
+  .music-controls {
+    grid-template-columns: 34px minmax(68px, 1fr) minmax(50px, 0.72fr) 34px;
+    gap: 6px;
+  }
+
+  .track-list {
+    max-height: 96px;
   }
 
   .stats-grid {

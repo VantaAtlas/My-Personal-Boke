@@ -61,20 +61,6 @@ const calendarToday = document.querySelector("#calendarToday");
 const calendarGrid = document.querySelector("#calendarGrid");
 const lunarToday = document.querySelector("#lunarToday");
 const holidayToday = document.querySelector("#holidayToday");
-const musicInput = document.querySelector("#musicInput");
-const audioPlayer = document.querySelector("#audioPlayer");
-const trackTitle = document.querySelector("#trackTitle");
-const trackList = document.querySelector("#trackList");
-const playPause = document.querySelector("#playPause");
-const prevTrack = document.querySelector("#prevTrack");
-const nextTrack = document.querySelector("#nextTrack");
-const randomTrack = document.querySelector("#randomTrack");
-const musicProgress = document.querySelector("#musicProgress");
-const currentTime = document.querySelector("#currentTime");
-const durationTime = document.querySelector("#durationTime");
-
-let tracks = [];
-let activeTrackIndex = -1;
 
 const solarFestivals = {
   "1-1": "元旦",
@@ -357,156 +343,10 @@ function renderCalendar() {
   });
 }
 
-function cleanupTrackUrls() {
-  tracks.forEach((track) => URL.revokeObjectURL(track.url));
-}
-
-function formatDuration(seconds) {
-  if (!Number.isFinite(seconds)) {
-    return "0:00";
-  }
-
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, "0");
-  return `${minutes}:${remainingSeconds}`;
-}
-
-function updateMusicProgress() {
-  currentTime.textContent = formatDuration(audioPlayer.currentTime);
-  durationTime.textContent = formatDuration(audioPlayer.duration);
-
-  if (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
-    musicProgress.value = String((audioPlayer.currentTime / audioPlayer.duration) * 100);
-  } else {
-    musicProgress.value = "0";
-  }
-}
-
-function renderTrackList() {
-  trackList.innerHTML = "";
-
-  if (tracks.length === 0) {
-    trackList.textContent = "选择 mp3、wav、m4a 等音频文件后显示歌单。";
-    return;
-  }
-
-  tracks.forEach((track, index) => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = `track-item${index === activeTrackIndex ? " is-active" : ""}`;
-    item.textContent = track.name;
-    item.title = track.name;
-    item.addEventListener("click", () => setActiveTrack(index, true));
-    trackList.appendChild(item);
-  });
-}
-
-function setActiveTrack(index, shouldPlay = false) {
-  if (tracks.length === 0) {
-    return;
-  }
-
-  activeTrackIndex = (index + tracks.length) % tracks.length;
-  audioPlayer.src = tracks[activeTrackIndex].url;
-  trackTitle.textContent = tracks[activeTrackIndex].name;
-  musicProgress.value = "0";
-  currentTime.textContent = "0:00";
-  durationTime.textContent = "0:00";
-  renderTrackList();
-
-  if (shouldPlay) {
-    playCurrentTrack();
-  }
-}
-
-function playCurrentTrack() {
-  audioPlayer.play().catch(() => {
-    trackTitle.textContent = "浏览器需要你手动点击播放";
-  });
-}
-
-function playRandomTrack() {
-  if (tracks.length === 0) {
-    trackTitle.textContent = "请先选择音乐文件";
-    return;
-  }
-
-  if (tracks.length === 1) {
-    setActiveTrack(0, true);
-    return;
-  }
-
-  let nextIndex = activeTrackIndex;
-  while (nextIndex === activeTrackIndex) {
-    nextIndex = Math.floor(Math.random() * tracks.length);
-  }
-
-  setActiveTrack(nextIndex, true);
-}
-
-function bindMusicPlayer() {
-  musicInput.addEventListener("change", (event) => {
-    cleanupTrackUrls();
-    tracks = Array.from(event.target.files)
-      .filter((file) => file.type.startsWith("audio/"))
-      .map((file) => ({
-        name: file.name.replace(/\.[^/.]+$/, ""),
-        url: URL.createObjectURL(file)
-      }));
-
-    if (tracks.length === 0) {
-      activeTrackIndex = -1;
-      audioPlayer.removeAttribute("src");
-      trackTitle.textContent = "还没有选择音乐";
-      renderTrackList();
-      return;
-    }
-
-    setActiveTrack(Math.floor(Math.random() * tracks.length), false);
-  });
-
-  playPause.addEventListener("click", () => {
-    if (tracks.length === 0) {
-      trackTitle.textContent = "请先选择音乐文件";
-      return;
-    }
-
-    if (audioPlayer.paused) {
-      playCurrentTrack();
-    } else {
-      audioPlayer.pause();
-    }
-  });
-
-  prevTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex - 1, true));
-  nextTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex + 1, true));
-  randomTrack.addEventListener("click", playRandomTrack);
-  audioPlayer.addEventListener("ended", playRandomTrack);
-  audioPlayer.addEventListener("play", () => {
-    playPause.textContent = "暂停";
-  });
-  audioPlayer.addEventListener("pause", () => {
-    playPause.textContent = "播放";
-  });
-  audioPlayer.addEventListener("loadedmetadata", updateMusicProgress);
-  audioPlayer.addEventListener("timeupdate", updateMusicProgress);
-  musicProgress.addEventListener("input", () => {
-    if (!Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) {
-      return;
-    }
-
-    audioPlayer.currentTime = (Number(musicProgress.value) / 100) * audioPlayer.duration;
-  });
-}
-
 renderStats();
 renderTags();
 renderArticles();
 updateClock();
 renderCalendar();
-renderTrackList();
-bindMusicPlayer();
 setInterval(updateClock, 1000);
 setInterval(renderCalendar, 60 * 60 * 1000);
