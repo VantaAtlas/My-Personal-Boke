@@ -144,6 +144,7 @@ button {
 }
 
 .avatar-card {
+  position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
@@ -152,6 +153,32 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 38%;
+  transition: transform 240ms ease;
+}
+
+.avatar-card:hover img {
+  transform: scale(1.035);
+}
+
+.avatar-card span {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 34px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 14px;
+  color: #ffffff;
+  background: rgba(37, 35, 31, 0.44);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
 }
 
 .profile-card,
@@ -235,7 +262,7 @@ p {
 
 .profile-card {
   display: grid;
-  grid-template-columns: minmax(132px, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: 1fr;
   gap: 20px;
   align-items: center;
   scroll-margin-top: 96px;
@@ -343,14 +370,16 @@ p {
 
 .profile-tags span {
   display: inline-flex;
-  min-height: 25px;
+  min-height: 30px;
   align-items: center;
-  padding: 3px 9px;
+  padding: 5px 11px;
+  border: 1px solid rgba(63, 111, 59, 0.14);
   border-radius: 999px;
   color: var(--accent-strong);
-  background: rgba(111, 143, 87, 0.12);
+  background: rgba(255, 255, 255, 0.55);
   font-size: 12px;
   font-weight: 800;
+  box-shadow: 0 8px 24px rgba(81, 65, 38, 0.06);
 }
 
 .mini-card {
@@ -817,10 +846,6 @@ p {
     position: static;
   }
 
-  .profile-card {
-    grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1fr);
-  }
-
   .widget-stack {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -884,12 +909,12 @@ p {
     padding: 20px;
   }
 
-  .avatar-card {
-    display: none;
-  }
-
   .profile-card {
     grid-template-columns: 1fr;
+  }
+
+  .avatar-card {
+    aspect-ratio: 16 / 10;
   }
 
   .profile-portrait {

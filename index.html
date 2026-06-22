@@ -29,7 +29,8 @@
       <main id="top" class="layout">
         <aside class="profile-panel" aria-label="博客简介">
           <div class="avatar-card">
-            <img src="assets/hero-writing-desk.png" alt="安静的写作桌面" />
+            <img src="assets/avatar.jpg" alt="MAX 的头像" />
+            <span>Embedded Software Engineer</span>
           </div>
 
           <section class="mini-card" id="now">
@@ -82,7 +83,7 @@
               <p class="eyebrow">BGM Player</p>
               <h2>背景音乐</h2>
               <div class="track-title" id="trackTitle">正在加载 BGM</div>
-              <audio id="audioPlayer" preload="auto"></audio>
+              <audio id="audioPlayer" preload="auto" autoplay></audio>
               <div class="music-progress">
                 <input id="musicProgress" type="range" min="0" max="100" value="0" aria-label="播放进度" />
                 <div>
@@ -103,13 +104,9 @@
 
         <section class="content-panel">
           <section class="profile-card" id="profile" aria-label="个人简介">
-            <div class="profile-portrait">
-              <img id="profileAvatar" src="assets/avatar.jpg" alt="LiuLiang 的头像" />
-              <span id="profileBadge">Embedded Software Engineer</span>
-            </div>
             <div class="profile-copy">
               <p class="eyebrow">Profile</p>
-              <h1 id="profileTitle">你好，我是 LiuLiang。</h1>
+              <h1 id="profileTitle">MAX</h1>
               <p class="profile-subtitle" id="profileSubtitle">嵌入式软件工程师 / 电机控制方向</p>
               <p class="profile-slogan" id="profileSlogan">专注于把底层控制逻辑写得更清楚、更稳定、更可靠。</p>
               <p class="profile-description" id="profileDescription"></p>

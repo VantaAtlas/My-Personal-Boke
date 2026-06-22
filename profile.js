@@ -1,7 +1,7 @@
 const profileConfig = {
   avatar: "assets/avatar.jpg",
   badge: "Embedded Software Engineer",
-  title: "你好，我是 LiuLiang。",
+  title: "MAX",
   subtitle: "嵌入式软件工程师 / 电机控制方向",
   slogan: "专注于把底层控制逻辑写得更清楚、更稳定、更可靠。",
   description:
@@ -31,8 +31,13 @@ function renderProfile(config) {
   const tags = document.querySelector("#profileTags");
   const actions = document.querySelector("#profileActions");
 
-  avatar.src = config.avatar;
-  badge.textContent = config.badge;
+  if (avatar) {
+    avatar.src = config.avatar;
+  }
+
+  if (badge) {
+    badge.textContent = config.badge;
+  }
   title.textContent = config.title;
   subtitle.textContent = config.subtitle;
   slogan.textContent = config.slogan;

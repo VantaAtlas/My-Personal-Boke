@@ -18,6 +18,7 @@ const currentTime = document.querySelector("#currentTime");
 const durationTime = document.querySelector("#durationTime");
 
 let activeTrackIndex = 0;
+let hasUserStartedAudio = false;
 
 function formatDuration(seconds) {
   if (!Number.isFinite(seconds)) {
@@ -81,7 +82,9 @@ function setActiveTrack(index, shouldPlay = false) {
 }
 
 function playCurrentTrack() {
-  audioPlayer.play().catch(() => {});
+  return audioPlayer.play().then(() => {
+    hasUserStartedAudio = true;
+  }).catch(() => {});
 }
 
 function playRandomTrack() {
@@ -127,6 +130,16 @@ function bindMusicPlayer() {
     }
   });
 
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      if (!hasUserStartedAudio && audioPlayer.paused) {
+        playCurrentTrack();
+      }
+    },
+    { once: true }
+  );
+
   prevTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex - 1, true));
   nextTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex + 1, true));
   randomTrack.addEventListener("click", playRandomTrack);
@@ -154,3 +167,9 @@ function bindMusicPlayer() {
 renderTrackList();
 setActiveTrack(0, false);
 bindMusicPlayer();
+playCurrentTrack();
+window.addEventListener("pageshow", () => {
+  if (audioPlayer.paused) {
+    playCurrentTrack();
+  }
+});
