@@ -1,10 +1,11 @@
 const bgmTracks = [
   {
     title: "友谊号 巡游主题歌",
-    src: "Music/【Soundtrack】友谊号_巡游主题歌【Soundtra.m4a"
+    src: "Music/bgm-main.m4a"
   }
 ];
 
+const musicCard = document.querySelector(".music-card");
 const audioPlayer = document.querySelector("#audioPlayer");
 const trackTitle = document.querySelector("#trackTitle");
 const trackList = document.querySelector("#trackList");
@@ -67,7 +68,7 @@ function setActiveTrack(index, shouldPlay = false) {
   }
 
   activeTrackIndex = (index + bgmTracks.length) % bgmTracks.length;
-  audioPlayer.src = encodeURI(bgmTracks[activeTrackIndex].src);
+  audioPlayer.src = bgmTracks[activeTrackIndex].src;
   trackTitle.textContent = bgmTracks[activeTrackIndex].title;
   musicProgress.value = "0";
   currentTime.textContent = "0:00";
@@ -80,9 +81,7 @@ function setActiveTrack(index, shouldPlay = false) {
 }
 
 function playCurrentTrack() {
-  audioPlayer.play().catch(() => {
-    trackTitle.textContent = "点击播放即可启动 BGM";
-  });
+  audioPlayer.play().catch(() => {});
 }
 
 function playRandomTrack() {
@@ -118,6 +117,16 @@ function bindMusicPlayer() {
     }
   });
 
+  musicCard.addEventListener("click", (event) => {
+    if (event.target.closest("button") || event.target.closest("input")) {
+      return;
+    }
+
+    if (audioPlayer.paused) {
+      playCurrentTrack();
+    }
+  });
+
   prevTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex - 1, true));
   nextTrack.addEventListener("click", () => setActiveTrack(activeTrackIndex + 1, true));
   randomTrack.addEventListener("click", playRandomTrack);
@@ -127,6 +136,9 @@ function bindMusicPlayer() {
   });
   audioPlayer.addEventListener("pause", () => {
     playPause.textContent = "播放";
+  });
+  audioPlayer.addEventListener("error", () => {
+    trackTitle.textContent = "BGM 加载失败";
   });
   audioPlayer.addEventListener("loadedmetadata", updateMusicProgress);
   audioPlayer.addEventListener("timeupdate", updateMusicProgress);

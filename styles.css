@@ -129,7 +129,7 @@ button {
 }
 
 .avatar-card,
-.intro-card,
+.profile-card,
 .mini-card,
 .hero-card,
 .stats-grid > div,
@@ -154,7 +154,7 @@ button {
   object-fit: cover;
 }
 
-.intro-card,
+.profile-card,
 .mini-card,
 .time-card,
 .calendar-card,
@@ -204,17 +204,13 @@ p {
   margin: 0;
 }
 
-.intro-card p,
+.profile-card p,
 .hero-card p,
 .about-card p,
 .mini-card p,
 .reader-meta,
 .post-summary {
   color: var(--muted);
-}
-
-.intro-card > p {
-  margin-top: 14px;
 }
 
 .intro-actions {
@@ -235,6 +231,126 @@ p {
 .intro-actions a + a {
   color: var(--accent-strong);
   background: rgba(111, 143, 87, 0.13);
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: minmax(132px, 0.72fr) minmax(0, 1.28fr);
+  gap: 20px;
+  align-items: center;
+  scroll-margin-top: 96px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(63, 111, 59, 0.24);
+  box-shadow: 0 28px 80px rgba(81, 65, 38, 0.16);
+}
+
+.profile-portrait {
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  border: 1px solid rgba(63, 111, 59, 0.18);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 32% 18%, rgba(214, 154, 68, 0.2), transparent 46%),
+    rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38);
+}
+
+.profile-portrait::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 12px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(37, 35, 31, 0.18));
+  pointer-events: none;
+}
+
+.profile-portrait img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  transition: transform 240ms ease;
+}
+
+.profile-card:hover .profile-portrait img {
+  transform: scale(1.035);
+}
+
+.profile-portrait span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 34px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  color: #ffffff;
+  background: rgba(37, 35, 31, 0.42);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.profile-copy {
+  display: grid;
+  gap: 10px;
+}
+
+.profile-subtitle {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.profile-slogan {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.profile-description {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.profile-english {
+  padding-left: 12px;
+  border-left: 3px solid rgba(214, 154, 68, 0.44);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.profile-tags span {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--accent-strong);
+  background: rgba(111, 143, 87, 0.12);
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .mini-card {
@@ -316,7 +432,6 @@ p {
 
 .time-card span,
 .calendar-head span,
-.music-hint,
 .track-title,
 .track-list {
   color: var(--muted);
@@ -437,35 +552,6 @@ p {
 .music-card {
   display: grid;
   gap: 12px;
-}
-
-.music-hint {
-  font-size: 14px;
-}
-
-.music-upload {
-  position: relative;
-  display: inline-flex;
-  width: fit-content;
-  min-height: 36px;
-  align-items: center;
-  border-radius: 999px;
-  color: #ffffff;
-  background: var(--accent-strong);
-  cursor: pointer;
-  font-weight: 800;
-  overflow: hidden;
-}
-
-.music-upload input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.music-upload span {
-  padding: 7px 14px;
 }
 
 .track-title {
@@ -731,6 +817,10 @@ p {
     position: static;
   }
 
+  .profile-card {
+    grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1fr);
+  }
+
   .widget-stack {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -783,7 +873,7 @@ p {
     font-size: 26px;
   }
 
-  .intro-card,
+  .profile-card,
   .mini-card,
   .time-card,
   .calendar-card,
@@ -796,6 +886,22 @@ p {
 
   .avatar-card {
     display: none;
+  }
+
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-portrait {
+    min-height: 280px;
+  }
+
+  .profile-portrait img {
+    min-height: 280px;
+  }
+
+  .profile-slogan {
+    font-size: 16px;
   }
 
   .layout,

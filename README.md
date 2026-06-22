@@ -65,7 +65,11 @@ music-player.js
 
 ## BGM 音乐
 
-音乐文件放在 `Music/` 目录。
+音乐文件放在 `Music/` 目录。当前默认 BGM 使用：
+
+```text
+Music/bgm-main.m4a
+```
 
 由于 GitHub Pages 是纯静态托管，网页不能自动扫描目录。新增音乐后，需要在 `music-player.js` 的 `bgmTracks` 数组里补一条：
 

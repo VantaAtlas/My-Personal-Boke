@@ -18,6 +18,7 @@
           <span>Boke</span>
         </a>
         <nav class="site-nav" aria-label="主导航">
+          <a href="#profile">简介</a>
           <a href="#widgets">小组件</a>
           <a href="#posts">文章</a>
           <a href="#now">近况</a>
@@ -30,18 +31,6 @@
           <div class="avatar-card">
             <img src="assets/hero-writing-desk.png" alt="安静的写作桌面" />
           </div>
-
-          <section class="intro-card">
-            <p class="eyebrow">Personal Blog</p>
-            <h1>Hi, 我是 Boke。</h1>
-            <p>
-              这里用来保存技术实践、项目推进、学习笔记和阶段复盘。先认真写，再慢慢把它打磨成一个长期可用的个人空间。
-            </p>
-            <div class="intro-actions" aria-label="快捷入口">
-              <a href="#posts">看文章</a>
-              <a href="#about">了解本站</a>
-            </div>
-          </section>
 
           <section class="mini-card" id="now">
             <span class="dot"></span>
@@ -92,9 +81,8 @@
             <article class="music-card">
               <p class="eyebrow">BGM Player</p>
               <h2>背景音乐</h2>
-              <p class="music-hint">自动读取站点 Music 目录里的歌单，后续加歌只需要补到播放器配置里。</p>
               <div class="track-title" id="trackTitle">正在加载 BGM</div>
-              <audio id="audioPlayer" preload="metadata"></audio>
+              <audio id="audioPlayer" preload="auto"></audio>
               <div class="music-progress">
                 <input id="musicProgress" type="range" min="0" max="100" value="0" aria-label="播放进度" />
                 <div>
@@ -114,6 +102,26 @@
         </aside>
 
         <section class="content-panel">
+          <section class="profile-card" id="profile" aria-label="个人简介">
+            <div class="profile-portrait">
+              <img id="profileAvatar" src="assets/avatar.jpg" alt="LiuLiang 的头像" />
+              <span id="profileBadge">Embedded Software Engineer</span>
+            </div>
+            <div class="profile-copy">
+              <p class="eyebrow">Profile</p>
+              <h1 id="profileTitle">你好，我是 LiuLiang。</h1>
+              <p class="profile-subtitle" id="profileSubtitle">嵌入式软件工程师 / 电机控制方向</p>
+              <p class="profile-slogan" id="profileSlogan">专注于把底层控制逻辑写得更清楚、更稳定、更可靠。</p>
+              <p class="profile-description" id="profileDescription"></p>
+              <p class="profile-english" id="profileEnglish"></p>
+              <div class="profile-tags" id="profileTags" aria-label="技术标签"></div>
+              <div class="intro-actions" id="profileActions" aria-label="快捷入口">
+                <a href="#posts">查看项目</a>
+                <a href="#posts">阅读文章</a>
+              </div>
+            </div>
+          </section>
+
           <section class="hero-card" aria-labelledby="hero-title">
             <div>
               <p class="eyebrow">Boke Notes</p>
@@ -172,6 +180,7 @@
       </footer>
     </div>
 
+    <script src="profile.js"></script>
     <script src="app.js"></script>
     <script src="music-player.js"></script>
   </body>
