@@ -16,6 +16,11 @@ const profileConfig = {
     {
       label: "阅读文章",
       href: "#posts"
+    },
+    {
+      label: "GitHub 主页",
+      href: "https://github.com/VantaAtlas",
+      external: true
     }
   ]
 };
@@ -46,7 +51,10 @@ function renderProfile(config) {
 
   tags.innerHTML = config.tags.map((tag) => `<span>${tag}</span>`).join("");
   actions.innerHTML = config.actions
-    .map((action) => `<a href="${action.href}">${action.label}</a>`)
+    .map((action) => {
+      const target = action.external ? ' target="_blank" rel="noreferrer"' : "";
+      return `<a href="${action.href}"${target}>${action.label}</a>`;
+    })
     .join("");
 }
 
