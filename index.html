@@ -19,9 +19,10 @@
         </a>
         <nav class="site-nav" aria-label="主导航">
           <a href="#profile">简介</a>
+          <a href="#projects">项目</a>
+          <a href="#tech-stack">技术栈</a>
           <a href="#widgets">小组件</a>
           <a href="#posts">文章</a>
-          <a href="#now">近况</a>
           <a href="#about">关于</a>
         </nav>
       </header>
@@ -36,8 +37,8 @@
           <section class="mini-card" id="now">
             <span class="dot"></span>
             <div>
-              <h2>当前阶段</h2>
-              <p>MVP 写作期。目标是先稳定产出内容，再考虑搜索、归档和自动化。</p>
+              <h2>Portfolio Blog</h2>
+              <p>嵌入式、电机控制和工程实践沉淀中。项目与文章会持续补齐。</p>
             </div>
           </section>
 
@@ -113,41 +114,73 @@
               <p class="profile-english" id="profileEnglish"></p>
               <div class="profile-tags" id="profileTags" aria-label="技术标签"></div>
               <div class="intro-actions" id="profileActions" aria-label="快捷入口">
-                <a href="#posts">查看项目</a>
+                <a href="#projects">查看项目</a>
                 <a href="#posts">阅读文章</a>
               </div>
             </div>
           </section>
 
-          <section class="hero-card" aria-labelledby="hero-title">
+          <section class="hero-card portfolio-hero" aria-labelledby="hero-title">
             <div>
-              <p class="eyebrow">Boke Notes</p>
-              <h2 id="hero-title">把想法写下来，让它们有地方继续生长。</h2>
+              <p class="eyebrow">VantaAtlas Portfolio</p>
+              <h2 id="hero-title">围绕电机控制、嵌入式系统和工程化工具的个人作品集博客。</h2>
+              <div class="hero-keywords" aria-label="个人品牌关键词">
+                <span>MAX</span>
+                <span>VantaAtlas</span>
+                <span>Embedded Software Engineer</span>
+                <span>Motor Control</span>
+                <span>FOC</span>
+                <span>STM32</span>
+                <span>System Software</span>
+              </div>
             </div>
             <p>
-              这个页面参考了轻量个人博客的卡片式布局：不做复杂框架，重点放在清晰、温和、适合持续阅读和更新。
+              这里记录底层控制逻辑、实时系统问题、调试工具和个人项目。页面保持轻量静态结构，方便持续迭代和 GitHub Pages 部署。
             </p>
           </section>
 
           <section class="stats-grid" aria-label="博客概览">
             <div>
+              <strong>3</strong>
+              <span>个精选项目</span>
+            </div>
+            <div>
               <strong id="articleCount">0</strong>
-              <span>篇文章</span>
+              <span>篇整理中文章</span>
             </div>
             <div>
-              <strong id="tagCount">0</strong>
-              <span>个标签</span>
+              <strong>FOC</strong>
+              <span>核心方向</span>
             </div>
-            <div>
-              <strong>Static</strong>
-              <span>GitHub Pages</span>
+          </section>
+
+          <section class="portfolio-section" id="projects">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">Featured Projects</p>
+                <h2>精选项目</h2>
+              </div>
+              <a class="section-link" href="#posts">查看记录</a>
             </div>
+            <div class="project-grid" id="projectGrid" aria-label="精选项目列表"></div>
+          </section>
+
+          <section class="portfolio-section" id="tech-stack">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">Tech Stack</p>
+                <h2>技术栈</h2>
+              </div>
+              <a class="section-link" href="#profile">回到简介</a>
+            </div>
+            <div class="tech-grid" id="techGrid" aria-label="技术栈分类"></div>
           </section>
 
           <section class="section-heading" id="posts">
             <div>
               <p class="eyebrow">Posts</p>
               <h2>最近文章</h2>
+              <p class="section-note">正在整理中，先放 3 篇方向占位，后续会替换为完整 Markdown 文章。</p>
             </div>
             <div class="tag-list" id="tagFilters"></div>
           </section>
@@ -161,12 +194,21 @@
             <div class="reader-body" id="readerBody"></div>
           </article>
 
-          <section class="about-card" id="about">
-            <p class="eyebrow">About</p>
-            <h2>关于这个 Boke</h2>
-            <p>
-              它不是一次性完成的作品，而是一个会随着内容逐步成型的个人博客。现在保留最简单可靠的静态结构，方便写作、发布和迁移。
-            </p>
+          <section class="about-split" id="about">
+            <article class="about-card">
+              <p class="eyebrow">About Me</p>
+              <h2>关于我</h2>
+              <p>
+                我关注嵌入式软件、电机控制和工程化开发，喜欢把底层控制逻辑、调试过程和问题边界整理清楚。这个页面会逐步沉淀项目、文章和长期学习记录。
+              </p>
+            </article>
+            <article class="about-card">
+              <p class="eyebrow">About Blog</p>
+              <h2>关于这个博客</h2>
+              <p>
+                这是一个基于 GitHub Pages 的静态个人作品集博客。它优先保持轻量、可维护和可迁移，后续会继续补充项目详情、技术文章和工具说明。
+              </p>
+            </article>
           </section>
         </section>
       </main>
